@@ -1,0 +1,14 @@
+[package]
+name = "two-factor"
+version = "0.1.0"
+edition = "2024"
+description = "TOTP two-factor authentication with SVG QR codes for Rust"
+license = "MIT"
+readme = "README.md"
+keywords = ["totp", "2fa", "qrcode", "authentication", "otp"]
+categories = ["authentication"]
+
+[dependencies]
+qrcode = "0.15"
+thiserror = "2"
+totp-rs = { version = "6", features = ["gen_secret", "otpauth"] }
