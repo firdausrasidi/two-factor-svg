@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 description = "TOTP two-factor authentication with SVG QR codes for Rust"
 license = "MIT"
+repository = "https://github.com/firdausrasidi/two-factor-svg"
 readme = "README.md"
 keywords = ["totp", "2fa", "qrcode", "authentication", "otp"]
 categories = ["authentication"]

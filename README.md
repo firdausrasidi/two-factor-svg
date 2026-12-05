@@ -15,7 +15,7 @@ Framework-agnostic: no web framework dependency, no PHP, no `php-gd`. Drop it in
 
 ```toml
 [dependencies]
-two-factor-svg = { git = "https://github.com/<your-username>/two-factor-svg" }
+two-factor-svg = { git = "https://github.com/firdausrasidi/two-factor-svg" }
 ```
 
 Until the crate is published on crates.io. The crate is named `two-factor-svg`, so Rust imports it as `two_factor_svg`.
