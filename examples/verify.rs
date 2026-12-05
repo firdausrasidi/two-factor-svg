@@ -1,5 +1,5 @@
 use totp_rs::{Builder, Secret};
-use two_factor::{new_secret, verify};
+use two_factor_svg::{new_secret, verify};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let secret = new_secret();

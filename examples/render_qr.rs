@@ -1,4 +1,4 @@
-use two_factor::{new_secret, provisioning_uri, qr_svg};
+use two_factor_svg::{new_secret, provisioning_uri, qr_svg};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let secret = new_secret();

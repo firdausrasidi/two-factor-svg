@@ -1,4 +1,4 @@
-# two-factor
+# two-factor-svg
 
 TOTP (RFC 6238) two-factor authentication helpers with **SVG QR codes**, for Rust.
 
@@ -15,15 +15,15 @@ Framework-agnostic: no web framework dependency, no PHP, no `php-gd`. Drop it in
 
 ```toml
 [dependencies]
-two-factor = { git = "https://github.com/<your-username>/two-factor" }
+two-factor-svg = { git = "https://github.com/<your-username>/two-factor-svg" }
 ```
 
-Until the crate is published on crates.io.
+Until the crate is published on crates.io. The crate is named `two-factor-svg`, so Rust imports it as `two_factor_svg`.
 
 ## Quick start
 
 ```rust
-use two_factor::{new_secret, provisioning_uri, qr_svg, verify};
+use two_factor_svg::{new_secret, provisioning_uri, qr_svg, verify};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let secret = new_secret();
@@ -66,14 +66,14 @@ use laravel::view::Html;
 
 pub async fn qr(session: Session) -> laravel::Result<Response> {
     let secret: String = session.get("two_factor.pending").unwrap_or_else(|| {
-        let secret = two_factor::new_secret();
+        let secret = two_factor_svg::new_secret();
         session.put("two_factor.pending", &secret);
         secret
     });
 
-    let uri = two_factor::provisioning_uri(&secret, "My App", "user@example.com")?;
+    let uri = two_factor_svg::provisioning_uri(&secret, "My App", "user@example.com")?;
 
-    Ok(Html::raw(two_factor::qr_svg(&uri)?).with_header("content-type", "image/svg+xml"))
+    Ok(Html::raw(two_factor_svg::qr_svg(&uri)?).with_header("content-type", "image/svg+xml"))
 }
 ```
 
@@ -95,7 +95,7 @@ pub async fn verify(
     session: Session,
     Valid(input): Valid<VerifyCode>,
 ) -> laravel::Result<Redirect> {
-    if !two_factor::verify(&secret(&session), &input.code)? {
+    if !two_factor_svg::verify(&secret(&session), &input.code)? {
         return Ok(Redirect::to("/2fa").with("status", "Invalid code."));
     }
 

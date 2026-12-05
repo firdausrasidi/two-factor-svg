@@ -1,5 +1,5 @@
 [package]
-name = "two-factor"
+name = "two-factor-svg"
 version = "0.1.0"
 edition = "2024"
 description = "TOTP two-factor authentication with SVG QR codes for Rust"
